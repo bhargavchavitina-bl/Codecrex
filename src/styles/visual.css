@@ -1369,7 +1369,7 @@ textarea:focus-visible {
 
 .cta-band {
   background-color: var(--inverse-bg);
-  background: linear-gradient(135deg, var(--inverse-bg) 0%, #0369A1 100%);
+  background-image: linear-gradient(135deg, var(--inverse-bg) 0%, #0369A1 100%);
   color: var(--inverse-ink);
 }
 

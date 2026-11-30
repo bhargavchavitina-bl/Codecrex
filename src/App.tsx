@@ -49,6 +49,7 @@ import {
   EyeOff,
   Lock,
   Mail,
+  Box,
 } from "lucide-react";
 import { topics } from "./data/topics";
 import {
@@ -95,6 +96,10 @@ import {
 const DevAnimations = import.meta.env.DEV
   ? React.lazy(() => import("./components/celebrations/DevAnimations"))
   : null;
+const AlgoLabHub = React.lazy(() => import("./components/algo-lab/AlgoLabHub"));
+const AlgoLabSandbox = React.lazy(
+  () => import("./components/algo-lab/AlgoLabSandbox"),
+);
 function Logo() {
   return (
     <Link
@@ -205,6 +210,38 @@ function App() {
           element={
             <Shell>
               <Aptitude />
+            </Shell>
+          }
+        />
+        <Route
+          path="/algo-lab"
+          element={
+            <Shell>
+              <Suspense
+                fallback={
+                  <div className="content-wrap" style={{ padding: 40 }}>
+                    Loading 3D Algo Lab...
+                  </div>
+                }
+              >
+                <AlgoLabHub />
+              </Suspense>
+            </Shell>
+          }
+        />
+        <Route
+          path="/algo-lab/:moduleId"
+          element={
+            <Shell>
+              <Suspense
+                fallback={
+                  <div className="content-wrap" style={{ padding: 40 }}>
+                    Loading 3D Sandbox...
+                  </div>
+                }
+              >
+                <AlgoLabSandbox />
+              </Suspense>
             </Shell>
           }
         />
@@ -1410,6 +1447,19 @@ function Shell({ children }: { children: React.ReactNode }) {
             {({ isActive }) => (
               <>
                 <BookOpen size={17} /> Aptitude
+                {isActive && <motion.span className="side-active-indicator" layoutId="side-active-indicator" />}
+              </>
+            )}
+          </NavLink>
+          <NavLink
+            to="/algo-lab"
+            className={({ isActive }) =>
+              "side-link " + (isActive ? "active" : "")
+            }
+          >
+            {({ isActive }) => (
+              <>
+                <Box size={17} /> 3D Algo Lab <span className="side-badge">12</span>
                 {isActive && <motion.span className="side-active-indicator" layoutId="side-active-indicator" />}
               </>
             )}

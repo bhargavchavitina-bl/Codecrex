@@ -225,6 +225,8 @@ async function main() {
       "/aptitude",
       "/aptitude/percentages",
       "/aptitude/percentages/test",
+      "/algo-lab",
+      "/algo-lab/arrays-two-pointers",
       "/streak",
       "/profile",
     ];

@@ -56,6 +56,7 @@ type State = {
   attempts: Attempt[];
   celebrationsEnabled: boolean;
   learnedTopics: string[];
+  algoLabXp: number;
 
   // Actions
   setUser: (user: UserInfo | null) => void;
@@ -71,6 +72,7 @@ type State = {
   toggleCelebrations: () => void;
   markSession: () => void;
   recordAttempt: (attempt: Omit<Attempt, "id" | "date">) => void;
+  awardAlgoLabXp: (xp: number) => void;
   updateProfile: (updates: { name?: string; college?: string; target?: string }) => void;
   hydrate: (uid: string) => Promise<void>;
   mergeGuestProgress: () => Promise<void>;
@@ -93,6 +95,7 @@ export const useStore = create<State>()(
       attempts: [],
       celebrationsEnabled: true,
       learnedTopics: [],
+      algoLabXp: 0,
 
       setUser: (user) => set({ user, authReady: true }),
       setAuthReady: (authReady) => set({ authReady }),
@@ -111,8 +114,14 @@ export const useStore = create<State>()(
           activeDays: [],
           attempts: [],
           learnedTopics: [],
+          algoLabXp: 0,
           hasGuestDataToMigrate: false,
         }),
+
+      awardAlgoLabXp: (xp) => {
+        set((s) => ({ algoLabXp: (s.algoLabXp || 0) + xp }));
+        get().markSession();
+      },
 
       toggleLearnedTopic: (id) => {
         const list = get().learnedTopics || [];
@@ -342,6 +351,7 @@ export const useStore = create<State>()(
       partialize: (s) => ({
         celebrationsEnabled: s.celebrationsEnabled !== false,
         learnedTopics: s.learnedTopics || [],
+        algoLabXp: s.algoLabXp || 0,
         // Only persist user if explicitly guest; authenticated users rely on Supabase session token
         user: s.user?.guest ? s.user : null,
       }),
